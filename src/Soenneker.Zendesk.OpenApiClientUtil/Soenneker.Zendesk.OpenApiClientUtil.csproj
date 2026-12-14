@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Zendesk.HttpClients" Version="11.0.146" />
+        <PackageReference Include="Soenneker.Zendesk.HttpClients" Version="11.0.148" />
         <PackageReference Include="Soenneker.Zendesk.OpenApiClient" Version="11.0.82" />
     </ItemGroup>
 </Project>
