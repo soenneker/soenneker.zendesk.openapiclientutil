@@ -14,6 +14,7 @@ namespace Soenneker.Zendesk.OpenApiClientUtil;
 /// <inheritdoc cref="IZendeskOpenApiClientUtil" />
 public sealed class ZendeskOpenApiClientUtil : IZendeskOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<ZendeskOpenApiClient> _client;
 
     public ZendeskOpenApiClientUtil(IZendeskOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class ZendeskOpenApiClientUtil : IZendeskOpenApiClientUtil
             var clientProvider = (IZendeskOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.AbsoluteUri.TrimEnd('/')
             };
